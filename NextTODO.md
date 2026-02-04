@@ -1,0 +1,2 @@
+# 1. Add TaskDefinition module, that enables lazy loading of full tasks.
+## - As at present it doesn't seems that TaskDefinition module is needed as task are smaller objects until now they don't have too many properties. But as the task grows in size and complexity, TaskDefinition module will be needed to manage the tasks.
