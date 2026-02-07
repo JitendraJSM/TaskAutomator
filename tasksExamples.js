@@ -17,7 +17,6 @@ const tasks = [
       name: "Get Account Stats",
       description: "Retrieve follower and post statistics",
     },
-    maxExecutionAttempts: 2, // Allow up to 2 stat retrieval attempts
   },
   {
     serviceName: "mediaEditorService",
@@ -31,7 +30,6 @@ const tasks = [
       name: "Crop Image",
       description: "Crop image to square format",
     },
-    maxExecutionAttempts: 2, // Allow up to 2 crop attempts
   },
   {
     serviceName: "mediaEditorService",
@@ -44,7 +42,6 @@ const tasks = [
       name: "Add Filter",
       description: "Apply vintage filter to image",
     },
-    maxExecutionAttempts: 2, // Allow up to 2 filter attempts
   },
   {
     serviceName: "mediaEditorService",
@@ -57,7 +54,6 @@ const tasks = [
       name: "Resize Image",
       description: "Resize image (may retry if fails)",
     },
-    maxExecutionAttempts: 3, // Allow up to 3 resize attempts (prone to failure)
   },
   {
     serviceName: "instagramService",
@@ -70,7 +66,6 @@ const tasks = [
       name: "Post to Instagram",
       description: "Publish the edited image",
     },
-    maxExecutionAttempts: 2, // Allow up to 2 post attempts
   },
   {
     serviceName: "instagramService",
@@ -80,7 +75,6 @@ const tasks = [
       name: "Logout",
       description: "Log out from Instagram",
     },
-    maxExecutionAttempts: 1, // Single logout attempt
   },
 ];
 
