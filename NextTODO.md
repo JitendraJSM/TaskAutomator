@@ -1,2 +1,11 @@
-# 1. Add TaskDefinition module, that enables lazy loading of full tasks.
-## - As at present it doesn't seems that TaskDefinition module is needed as task are smaller objects until now they don't have too many properties. But as the task grows in size and complexity, TaskDefinition module will be needed to manage the tasks.
+# Current Status of the Project
+
+- [x] **ServiceFactory**: Implemented dynamic service loading and management.
+- [x] **TaskExecutor**: Integrated ServiceFactory for task execution.
+
+- In Natural Langauge: Everything of task controller is ready now after little more work could be independently used in any project.
+
+# Next Steps
+
+- Seperate logger and error Handler for TaskAutomator.
+- May be error handler is not needed as general task errors are catched in TaskExecutor and handled in FlowController.

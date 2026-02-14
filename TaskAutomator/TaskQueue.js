@@ -1,3 +1,5 @@
+const EventEmitter = require("events");
+
 /**
  * TaskQueue - Manages a queue of tasks with navigation and statistics
  *
@@ -7,8 +9,9 @@
  * - Track execution statistics
  * - Provide queue state information
  */
-class TaskQueue {
-  constructor(tasks = []) {
+class TaskQueue extends EventEmitter {
+  constructor(tasks) {
+    super();
     this.tasks = tasks;
     this.currentIndex = 0;
     this.stats = {
@@ -28,6 +31,7 @@ class TaskQueue {
       throw new Error("Task cannot be null or undefined");
     }
     this.tasks.push(task);
+    this.emit("taskAdded", { task, index: this.tasks.length - 1 });
   }
 
   /**
@@ -43,6 +47,7 @@ class TaskQueue {
       throw new Error(`Invalid index: ${index}. Must be between 0 and ${this.tasks.length}`);
     }
     this.tasks.splice(index, 0, task);
+    this.emit("taskInserted", { task, index });
   }
 
   /**
@@ -119,26 +124,14 @@ class TaskQueue {
   // initializeExecutionCountsOfEachTasks() {
   initializeExecutionCounts() {
     this.tasks.forEach((task) => {
-      // Initialize attempt counter to 0 if not already set
-      if (!("countExecutionAttempted" in task)) {
-        task.countExecutionAttempted = 0;
-      }
+      task.countExecutionAttempted = 0;
+
       // Set default maxExecutionAttempts to 3 if not already set (0 means unlimited)
       if (!("maxExecutionAttempts" in task)) {
         task.maxExecutionAttempts = 3; // Default: allow up to 3 attempts
       }
     });
-    console.log("[TaskQueue] Initialized execution attempt counters for all tasks");
-  }
-
-  /**
-   * Reset execution attempt counters for all tasks (used when queue restarts)
-   */
-  resetExecutionCounts() {
-    this.tasks.forEach((task) => {
-      task.countExecutionAttempted = 0;
-    });
-    console.log("[TaskQueue] Reset execution attempt counters for all tasks");
+    this.emit("executionCountsInitialized", { taskCount: this.tasks.length });
   }
 
   /**
@@ -160,7 +153,9 @@ class TaskQueue {
     if (index < 0 || index >= this.tasks.length) {
       throw new Error(`Invalid index: ${index}. Must be between 0 and ${this.tasks.length - 1}`);
     }
-    return this.tasks.splice(index, 1)[0];
+    const removed = this.tasks.splice(index, 1)[0];
+    this.emit("taskRemoved", { task: removed, index });
+    return removed;
   }
 
   /**
@@ -214,8 +209,10 @@ class TaskQueue {
       failed: 0,
       retried: 0,
     };
-    // Reset execution attempt counters when queue restarts
-    this.resetExecutionCounts();
+
+    // Initialize execution attempt counters for all tasks
+    this.initializeExecutionCounts();
+    this.emit("queueReset");
   }
 
   /**
@@ -227,6 +224,7 @@ class TaskQueue {
       throw new Error(`Invalid index: ${index}. Must be between 0 and ${this.tasks.length - 1}`);
     }
     this.currentIndex = index;
+    this.emit("jumpedTo", { index });
   }
 
   /**

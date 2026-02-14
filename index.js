@@ -1,9 +1,10 @@
 const FlowController = require("./Controller/FlowController.js");
-const tasks = require("./tasksExamples.js");
+const EventController = require("./Controller/EventController.js");
 
 async function main() {
   const flowController = new FlowController();
-  flowController.initialize(tasks);
+  const eventController = new EventController(flowController);
+  flowController.initialize();
   await flowController.start();
 }
 

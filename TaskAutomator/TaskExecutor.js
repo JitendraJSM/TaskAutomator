@@ -1,5 +1,5 @@
 const EventEmitter = require("events");
-const ServiceFactory = require("../utils/ServiceFactory");
+const ServiceFactory = require("./ServiceFactory");
 
 /**
  * TaskExecutor - Executes tasks using ServiceFactory
@@ -95,12 +95,8 @@ class TaskExecutor extends EventEmitter {
     // Increment execution attempt counter BEFORE execution
     task.countExecutionAttempted = (task.countExecutionAttempted || 0) + 1;
 
-    console.log(
-      `[TaskExecutor] Task '${task.serviceName}.${task.functionName}' attempt ${task.countExecutionAttempted} of ${task.maxExecutionAttempts === 0 ? "unlimited" : task.maxExecutionAttempts}`,
-    );
-
     // Emit task started event
-    this.emit("taskStarted", { serviceName, functionName, attemptNumber: task.countExecutionAttempted });
+    this.emit("taskStarted", { serviceName, functionName, attemptNumber: task.countExecutionAttempted, maxAttempts: task.maxExecutionAttempts });
 
     let service;
     try {
@@ -145,7 +141,6 @@ class TaskExecutor extends EventEmitter {
       // Handle no return (undefined) from service
       if (result === undefined) {
         const errorMsg = `Service '${serviceName}.${functionName}' returned nothing (undefined).`;
-        console.error(`[TaskExecutor] ${errorMsg}`);
         return {
           success: false,
           flow: "waitForUserInteraction",
